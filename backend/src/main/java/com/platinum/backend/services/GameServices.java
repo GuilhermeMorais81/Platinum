@@ -14,11 +14,15 @@ import lombok.RequiredArgsConstructor;
 public class GameServices {
     private final GameRepository games;
 
-    public Result<Game> create(GameDto game) {
+    public Result<Game> create(GameDto game) throws Exception {
         if(games.isRepeatedTitle(game.title()) == 1)
             return Result.failure("Jogo com mesmo nome já foi criado.");
-        var created = games.save(Game.toEntity(game));
-        return Result.success(created);
+        if(game.image().isEmpty())
+            return Result.failure("Imagem não recebida");
+        if(!game.image().getContentType().startsWith("image/"))
+            return Result.failure("Arquivo invalido. Deve ser uma imagem");
+        var newGame = Game.toEntity(game);
+        return Result.success(games.save(newGame));
     }
 
     public Result<Void> decreaseStock(int id, int decrease) {

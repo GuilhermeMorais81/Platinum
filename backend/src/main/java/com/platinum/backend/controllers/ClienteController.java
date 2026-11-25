@@ -18,8 +18,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor 
 public class ClienteController {
 
-    private ClienteServices clienteServices;
-    private ClienteRepository clientes;
+    private final ClienteServices clienteServices;
+    private final ClienteRepository clientes;
 
     @PostMapping("/cliente")
     public ResponseEntity<?> signUp(@RequestBody Cliente cliente) {

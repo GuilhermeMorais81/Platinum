@@ -28,27 +28,28 @@ public class Game {
     private double stock;
 
     @Lob 
-    @Column(name = "image", columnDefinition = "VARBINARY(MAX)")
     private @Setter byte[] image;
 
     public Game(String title, double price, double salesPercent, LocalDate releaseDate, String description,
-            double stock) {
+            double stock, byte[] image) {
         this.title = title;
         this.price = price;
         this.salesPercent = salesPercent;
         this.releaseDate = releaseDate;
         this.description = description;
         this.stock = stock;
+        this.image = image;
     }
 
-    public static Game toEntity(GameDto dto) {
+    public static Game toEntity(GameDto dto) throws Exception {
         return new Game(
             dto.title(), 
             dto.price(), 
             dto.salesPercent(), 
             dto.releaseDate(), 
             dto.description(),
-            dto.stock()
+            dto.stock(),
+            dto.image().getBytes()
         );
     }
 
