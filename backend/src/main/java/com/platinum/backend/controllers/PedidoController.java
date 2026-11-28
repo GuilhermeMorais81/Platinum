@@ -26,7 +26,7 @@ public class PedidoController {
             var result = pedidoServices.save(pedido);
             return result.isFailure() ? 
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result.getErrorMsg()) :
-                ResponseEntity.noContent().build();
+                ResponseEntity.ok(result.getValue());
         }
         catch(Exception e) {
             return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
