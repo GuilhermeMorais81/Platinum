@@ -21,7 +21,14 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
     @Query(value = "UPDATE game SET stock = stock - :decrease WHERE id = :id AND stock >= :decrease", nativeQuery = true)
     public int decreaseStock(int id, int decrease);
 
-    @Query(value = "SELECT id, title, price, sales_percent FROM game", nativeQuery = true)
+    @Query(value = """
+        SELECT 
+            id AS id, 
+            title AS title, 
+            price AS price, 
+            sales_percent AS salesPercent 
+        FROM game
+    """, nativeQuery = true)
     public List<GameSummaryProjection> list();
 
 

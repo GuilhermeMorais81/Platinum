@@ -1,4 +1,4 @@
-package com.platinum.backend.DTOs;
+package com.platinum.backend.data.DTOs;
 
 import java.time.LocalDate;
 
@@ -10,6 +10,6 @@ public record GameDto(
     double salesPercent, 
     LocalDate releaseDate, 
     String description,
-    double stock,
+    int stock,
     MultipartFile image
 ) {}

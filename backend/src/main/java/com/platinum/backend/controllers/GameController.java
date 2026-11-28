@@ -1,7 +1,6 @@
 package com.platinum.backend.controllers;
 
-import java.util.List;
-
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,8 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.platinum.backend.DTOs.GameDto;
-import com.platinum.backend.DTOs.GameSummary;
+import com.platinum.backend.data.DTOs.GameDto;
 import com.platinum.backend.repositories.GameRepository;
 import com.platinum.backend.services.GameServices;
 import com.platinum.backend.shared.ExceptionHandler;
@@ -33,7 +31,7 @@ public class GameController {
             var creation = services.create(game);
             return creation.isFailure() ? 
             ResponseEntity.badRequest().body(creation.getErrorMsg()) :
-            ResponseEntity.ok(creation.getValue());
+            ResponseEntity.noContent().build();
         }
         catch(Exception e) {
             return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
@@ -41,15 +39,21 @@ public class GameController {
     }
 
     @GetMapping("/games")
-    public ResponseEntity<List<GameSummary>> list() {
+    public ResponseEntity<?> list() {
         return ResponseEntity.ok(games.list());
     }
 
     @GetMapping("/games/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") int id) {
-        return !games.existsById(id) ?
-            ResponseEntity.badRequest().body("Jogo não encontrado") :
-            ResponseEntity.ok(games.findById(id));
+        try {
+            var game = games.getById(id);
+            return game.isPresent() ? 
+            ResponseEntity.ok(game.get()) :
+            ResponseEntity.status(HttpStatus.NOT_FOUND).body("Jogo não encontrado");
+        }
+        catch(Exception e) {
+            return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
+        }
     }
 
     @PatchMapping("/games/{id}")

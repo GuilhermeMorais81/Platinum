@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.platinum.backend.DTOs.LoginReq;
+import com.platinum.backend.data.DTOs.LoginReq;
 import com.platinum.backend.models.Cliente;
 import com.platinum.backend.repositories.ClienteRepository;
 import com.platinum.backend.services.ClienteServices;
