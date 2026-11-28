@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 
 import com.platinum.backend.data.DTOs.LoginReq;
 import com.platinum.backend.data.DTOs.LoginRes;
+import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.models.Cliente;
 import com.platinum.backend.repositories.ClienteRepository;
 import com.platinum.backend.shared.Result;
@@ -17,19 +18,20 @@ public class ClienteServices {
         this.clientes = clientes;
     }
 
-    public Result<Void> isValidClientePost(Cliente cliente) {
+    public Result<Cliente> create(SignUpReq signUpReq) {
+        var cliente = Cliente.toEntity(signUpReq);
         if(clientes.isCPFrepeated(cliente.getCpf())) 
             return Result.failure("CPF já está sendo usado.");
         if(clientes.isEmailrepeated(cliente.getEmail()))
             return Result.failure("Email já está sendo usado");
-        return Result.success(null);
+        return Result.success(cliente);
     }
 
     public LoginRes login(LoginReq loginReq) {
         var encoder = new BCryptPasswordEncoder();
         var foundCliente = clientes.getByEmail(loginReq.email());
-        if(foundCliente == null) return null;
-        if(!encoder.matches(loginReq.password(), foundCliente.getPasswordHash())) return null;
-        return Cliente.toLoginRes(foundCliente);
+        if(foundCliente.isEmpty()) return null;
+        if(!encoder.matches(loginReq.password(), foundCliente.get().getPasswordHash())) return null;
+        return Cliente.toLoginRes(foundCliente.get());
     }
 }

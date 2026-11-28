@@ -7,9 +7,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.platinum.backend.data.DTOs.LoginReq;
-import com.platinum.backend.models.Cliente;
+import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.repositories.ClienteRepository;
 import com.platinum.backend.services.ClienteServices;
+import com.platinum.backend.shared.ExceptionHandler;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,20 +22,30 @@ public class ClienteController {
     private final ClienteServices clienteServices;
     private final ClienteRepository clientes;
 
-    @PostMapping("/cliente")
-    public ResponseEntity<?> signUp(@RequestBody Cliente cliente) {
-        var validation = clienteServices.isValidClientePost(cliente);
-        if(validation.isFailure())
-            return ResponseEntity.badRequest().body(validation.getErrorMsg());
-        clientes.save(cliente);
-        return ResponseEntity.ok(cliente);
+    @PostMapping("/clientes")
+    public ResponseEntity<?> signUp(@RequestBody SignUpReq cliente) {
+        try {
+            var creation = clienteServices.create(cliente);
+            if(creation.isFailure())
+                return ResponseEntity.badRequest().body(creation.getErrorMsg());
+            clientes.save(creation.getValue());
+            return ResponseEntity.ok(cliente);
+        }
+        catch(Exception e) {
+            return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
+        }
     }
 
-    @PostMapping("/cliente/login")
+    @PostMapping("/clientes/login")
     public ResponseEntity<?> login(@RequestBody LoginReq loginReq) {
-        var attempt = clienteServices.login(loginReq);
-        return attempt == null ?
-            ResponseEntity.badRequest().body("Email ou senha estão incorretos") :
-            ResponseEntity.ok(attempt);
+        try {
+            var attempt = clienteServices.login(loginReq);
+            return attempt == null ?
+                ResponseEntity.badRequest().body("Email ou senha estão incorretos") :
+                ResponseEntity.ok(attempt);
+        }
+        catch(Exception e) {
+            return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
+        }
     }
 }
