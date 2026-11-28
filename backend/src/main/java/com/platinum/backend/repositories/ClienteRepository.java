@@ -16,6 +16,9 @@ public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
     @Query(value = "SELECT EXISTS(SELECT true FROM cliente WHERE email = :email)", nativeQuery = true)
     public boolean isEmailrepeated(String email);
 
+    @Query(value = "SELECT EXISTS(SELECT true FROM cliente WHERE phone_number = :phoneNumber)", nativeQuery = true)
+    public boolean isPhoneNumberRepeated(String phoneNumber);
+
     @Query(value = "SELECT id AS id, name AS name, password_hash AS passwordHash FROM cliente where email = :email", nativeQuery = true)
     public Optional<LogInProjection> getByEmail(String email);
 }

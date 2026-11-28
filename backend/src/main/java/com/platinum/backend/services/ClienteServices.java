@@ -24,6 +24,7 @@ public class ClienteServices {
             return Result.failure("CPF já está sendo usado.");
         if(clientes.isEmailrepeated(cliente.getEmail()))
             return Result.failure("Email já está sendo usado");
+        if(clientes.isPhoneNumberRepeated(cliente.getPhoneNumber()));
         return Result.success(cliente);
     }
 

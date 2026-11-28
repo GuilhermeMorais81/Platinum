@@ -22,7 +22,7 @@ public class Cliente {
     private @Getter String passwordHash;
     private @Getter String email;
     private @Getter String cpf;
-    private String phoneNumber;
+    private @Getter String phoneNumber;
 
     public Cliente() {}
 
