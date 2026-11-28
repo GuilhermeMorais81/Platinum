@@ -2,8 +2,11 @@ package com.platinum.backend.models;
 
 import java.time.LocalDate;
 
-import com.platinum.backend.DTOs.GameDto;
-import com.platinum.backend.DTOs.GameSummary;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import com.platinum.backend.data.DTOs.GameDto;
+import com.platinum.backend.data.DTOs.GameSummary;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,6 +15,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 import lombok.Setter;
+
 @Entity 
 public class Game {
     @Id 
@@ -24,14 +28,17 @@ public class Game {
     private double price;
     private double salesPercent;
     private LocalDate releaseDate;
+    @Column(columnDefinition = "TEXT")
     private String description;
-    private double stock;
+    private int stock;
 
-    @Lob 
+    @Lob
+    @JdbcTypeCode(SqlTypes.BINARY)
+    @Column(columnDefinition = "BYTEA") 
     private @Setter byte[] image;
 
     public Game(String title, double price, double salesPercent, LocalDate releaseDate, String description,
-            double stock, byte[] image) {
+            int stock, byte[] image) {
         this.title = title;
         this.price = price;
         this.salesPercent = salesPercent;
@@ -40,6 +47,8 @@ public class Game {
         this.stock = stock;
         this.image = image;
     }
+
+    public Game() {}
 
     public static Game toEntity(GameDto dto) throws Exception {
         return new Game(
@@ -58,8 +67,7 @@ public class Game {
             game.id, 
             game.title, 
             game.price, 
-            game.salesPercent, 
-            game.image
+            game.salesPercent
         );
     }
 }
