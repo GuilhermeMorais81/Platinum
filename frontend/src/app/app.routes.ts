@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { Vitrine } from './vitrine/vitrine';
-import { Cadastro } from './cadastro/cadastro';
-import { Detalhe } from './detalhe/detalhe';
-import { Cesta } from './cesta/cesta';
-import { Busca } from './busca/busca';
-import { Login } from './login/login';
-import { EsqueciSenha } from './esqueci-senha/esqueci-senha';
+import { Vitrine } from './components/vitrine/vitrine';
+import { Cadastro } from './components/cadastro/cadastro';
+import { Detalhe } from './components/detalhe/detalhe';
+import { Cesta } from './components/cesta/cesta';
+import { Busca } from './components/busca/busca';
+import { Login } from './components/login/login';
+import { EsqueciSenha } from './components/esqueci-senha/esqueci-senha';
 
 export const routes: Routes = [
     {path:"", component:Vitrine},

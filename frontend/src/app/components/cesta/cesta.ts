@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CestaModel } from '../models/CestaModel';
+import { CestaModel } from '../../models/CestaModel';
 import { CommonModule } from '@angular/common';
-import { ItemCesta } from '../models/ItemCesta';
-import { CestaService } from '../cesta-service';
+import { ItemCesta } from '../../models/ItemCesta';
+import { CestaService } from '../../services/cesta/cesta-service';
 
 @Component({
   imports: [CommonModule],

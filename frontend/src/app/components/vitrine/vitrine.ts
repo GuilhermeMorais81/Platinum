@@ -1,8 +1,8 @@
 import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Game } from "../models/Game";
+import { Game } from "../../models/Game";
 import { Router } from '@angular/router';
-import { CestaService } from '../cesta-service';
+import { CestaService } from '../../services/cesta/cesta-service';
 
 @Component({
   imports: [CommonModule],

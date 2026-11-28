@@ -1,7 +1,7 @@
 import { Injectable, Service, inject } from '@angular/core';
-import { Game } from './models/Game';
-import { CestaModel } from './models/CestaModel';
-import { ItemCesta } from './models/ItemCesta';
+import { Game } from '../../models/Game';
+import { CestaModel } from '../../models/CestaModel';
+import { ItemCesta } from '../../models/ItemCesta';
 import { Router } from '@angular/router';
 
 @Injectable({
