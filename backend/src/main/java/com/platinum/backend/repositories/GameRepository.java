@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 
 import com.platinum.backend.data.projections.GameProjection;
 import com.platinum.backend.data.projections.GameSummaryProjection;
@@ -43,5 +42,13 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
         FROM game 
         WHERE id = :id
     """, nativeQuery = true)
-    Optional<GameProjection> getById(@Param("id") int id);
+    Optional<GameProjection> getById(int id);
+
+    @Query(value = """
+        SELECT
+            image AS image
+        FROM game
+        WHERE id = :id
+    """, nativeQuery = true)
+    Optional<byte[]> getGameImg(int id);
 }

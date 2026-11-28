@@ -15,6 +15,7 @@ import com.platinum.backend.data.DTOs.GameDto;
 import com.platinum.backend.repositories.GameRepository;
 import com.platinum.backend.services.GameServices;
 import com.platinum.backend.shared.ExceptionHandler;
+import com.platinum.backend.shared.HttpHeaderHandler;
 
 import lombok.RequiredArgsConstructor;
 
@@ -45,15 +46,10 @@ public class GameController {
 
     @GetMapping("/games/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") int id) {
-        try {
-            var game = games.getById(id);
-            return game.isPresent() ? 
-            ResponseEntity.ok(game.get()) :
-            ResponseEntity.status(HttpStatus.NOT_FOUND).body("Jogo não encontrado");
-        }
-        catch(Exception e) {
-            return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
-        }
+        var game = games.getById(id);
+        return game.isPresent() ? 
+        ResponseEntity.ok(game.get()) :
+        ResponseEntity.status(HttpStatus.NOT_FOUND).body("Jogo não encontrado");
     }
 
     @PatchMapping("/games/{id}")
@@ -62,5 +58,17 @@ public class GameController {
         return operation.isFailure() ? 
             ResponseEntity.badRequest().body(operation.getErrorMsg()) : 
             ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("games/{id}/image")
+    public ResponseEntity<?> getImage(@PathVariable("id") int id) {
+        var image = games.getGameImg(id);
+        if(image.isEmpty())
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Imagem não encontrada");
+        var headers = HttpHeaderHandler.defGameImgHeader(id);
+        return ResponseEntity
+            .ok()
+            .headers(headers)
+            .body(image.get());
     }
 }
