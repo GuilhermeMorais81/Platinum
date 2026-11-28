@@ -1,16 +1,19 @@
 package com.platinum.backend.repositories;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-import com.platinum.backend.DTOs.GameSummary;
+import com.platinum.backend.data.projections.GameProjection;
+import com.platinum.backend.data.projections.GameSummaryProjection;
 import com.platinum.backend.models.Game;
 
 public interface GameRepository extends JpaRepository<Game, Integer> {
-    @Query(value = "SELECT EXISTS(SELECT 1 FROM game WHERE title LIKE %:title%)", nativeQuery = true)
-    public int isRepeatedTitle(String title);
+    @Query(value = "SELECT EXISTS(SELECT true FROM game WHERE title LIKE %:title%)", nativeQuery = true)
+    public boolean isRepeatedTitle(String title);
 
     @Query(value = "SELECT stock FROM game WHERE id = :id", nativeQuery = true)
     public int getStock(int id);
@@ -18,6 +21,20 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
     @Query(value = "UPDATE game SET stock = stock - :decrease WHERE id = :id AND stock >= :decrease", nativeQuery = true)
     public int decreaseStock(int id, int decrease);
 
-    @Query(value = "SELECT id, title, price, sales_percent, image FROM game", nativeQuery = true)
-    public List<GameSummary> list();
+    @Query(value = "SELECT id, title, price, sales_percent FROM game", nativeQuery = true)
+    public List<GameSummaryProjection> list();
+
+
+    @Query(value = """
+        SELECT 
+            id AS id, 
+            title AS title, 
+            price AS price, 
+            sales_percent AS salesPercent, 
+            release_date AS releaseDate, 
+            stock AS stock 
+        FROM game 
+        WHERE id = :id
+    """, nativeQuery = true)
+    Optional<GameProjection> getById(@Param("id") int id);
 }
