@@ -4,21 +4,26 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import com.platinum.backend.data.projections.GameProjection;
 import com.platinum.backend.data.projections.GameSummaryProjection;
 import com.platinum.backend.models.Game;
 
+import jakarta.transaction.Transactional;
+
 public interface GameRepository extends JpaRepository<Game, Integer> {
     @Query(value = "SELECT EXISTS(SELECT true FROM game WHERE title LIKE %:title%)", nativeQuery = true)
     public boolean isRepeatedTitle(String title);
 
     @Query(value = "SELECT stock FROM game WHERE id = :id", nativeQuery = true)
-    public int getStock(int id);
+    public Optional<Integer> getStock(int id);
 
+    @Transactional 
+    @Modifying 
     @Query(value = "UPDATE game SET stock = stock - :decrease WHERE id = :id AND stock >= :decrease", nativeQuery = true)
-    public int decreaseStock(int id, int decrease);
+    public void decreaseStock(int id, int decrease);
 
     @Query(value = """
         SELECT 

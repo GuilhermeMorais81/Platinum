@@ -30,7 +30,7 @@ public class GameServices {
     public Result<Void> decreaseStock(int id, int decrease) {
         if(decrease <= 0) return Result.failure("decrescimo de estoque invalido");
         if(!games.existsById(id)) return Result.failure("Jogo não encontrado");
-        if(games.getStock(id) < decrease) Result.failure("decrescimo excede o numero de estoque");
+        if(games.getStock(id).get() < decrease) Result.failure("decrescimo excede o numero de estoque");
         games.decreaseStock(id, decrease);
         return Result.success(null);
     }

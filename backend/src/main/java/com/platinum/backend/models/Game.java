@@ -14,23 +14,24 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
+import lombok.Getter;
 import lombok.Setter;
 
 @Entity 
 public class Game {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private @Getter int id;
 
     @Column(unique = true)
-    private String title;
+    private @Getter String title;
     
     private double price;
     private double salesPercent;
     private LocalDate releaseDate;
     @Column(columnDefinition = "TEXT")
     private String description;
-    private int stock;
+    private @Getter int stock;
 
     @Lob
     @JdbcTypeCode(SqlTypes.BINARY)
