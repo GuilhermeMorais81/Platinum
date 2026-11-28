@@ -15,6 +15,8 @@ public class GameServices {
     private final GameRepository games;
 
     public Result<Void> create(GameDto game) throws Exception {
+        if(game.stock() < 0)
+            return Result.failure("estoque não pode ser negativo");
         if(games.isRepeatedTitle(game.title()))
             return Result.failure("Jogo com mesmo nome já foi criado.");
         if(game.image().isEmpty())
