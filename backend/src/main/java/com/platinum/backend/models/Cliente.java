@@ -6,6 +6,7 @@ import com.platinum.backend.data.DTOs.LoginRes;
 import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.data.projections.LogInProjection;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,8 +21,11 @@ public class Cliente {
     private int id;
     private String name;
     private @Getter String passwordHash;
+    @Column(unique = true)
     private @Getter String email;
+    @Column(unique = true)
     private @Getter String cpf;
+    @Column(unique = true)
     private @Getter String phoneNumber;
 
     public Cliente() {}
