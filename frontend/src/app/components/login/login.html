@@ -3,7 +3,7 @@
 
         <div class="col-md-7 p-4">
             <h2 class="h4 mb-3">Já tenho cadastro</h2>
-            <form class="d-flex flex-column gap-3" ngNativeValidate (ngSubmit)="entrar()">
+            <form class="d-flex flex-column gap-3" #loginForm="ngForm" ngNativeValidate (ngSubmit)="login()">
                 <div>
                     <label for="txtEmail" class="form-label">Email</label>
                     <input
@@ -12,6 +12,8 @@
                         placeholder="Digite seu email..."
                         id="txtEmail"
                         required
+                        name="email"
+                        ngModel
                     >
                 </div>
                 <div>
@@ -24,6 +26,8 @@
                         required
                         minlength="6"
                         pattern="^(?=(?:\D*\d){5}).{16,}$"
+                        name="password"
+                        ngModel
                     >
                 </div>
                 <div class="text-end">

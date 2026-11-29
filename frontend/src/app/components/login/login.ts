@@ -1,7 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, ViewChild } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { MessageServices } from '../../services/message-services';
+import { ClienteServices } from '../../services/cliente/cliente-services';
+import { LoginReq } from '../../DTOs/loginReq';
+import { LoginRes } from '../../DTOs/LoginRes';
 
 @Component({
   imports: [FormsModule, CommonModule],
@@ -10,9 +14,26 @@ import { Router } from '@angular/router';
   templateUrl: './login.html',
 })
 export class Login {
+  @ViewChild('cadastroForm') form!: NgForm;
   private router = inject(Router);
+  private messageServices = inject(MessageServices);
+  private clienteServices = inject(ClienteServices);
 
-  entrar() {
-    this.router.navigate(['/vitrine']);
+  login() : void {
+    this.clienteServices.login(this.buildLoginReq()).subscribe({
+      next: (data) => {
+        this.clienteServices.storeInfo(data);
+        this.router.navigate(["/vitrine"]);
+      },
+      error: (error) => this.messageServices.throwMessage(error.error, "danger")
+    });
   }
+
+  buildLoginReq() : LoginReq {
+      let aux = this.form.value;
+      return {
+        password: aux.password.trim(),
+        email: aux.email.trim(),
+      }
+    }
 }
