@@ -1,5 +1,4 @@
 package com.platinum.backend.controllers;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -42,6 +41,11 @@ public class GameController {
     @GetMapping("/games")
     public ResponseEntity<?> list() {
         return ResponseEntity.ok(games.list());
+    }
+
+    @GetMapping("/games/search={title}")
+    public ResponseEntity<?> searchByTitle(@PathVariable("title") String title) {
+        return ResponseEntity.ok(games.searchByTitle(title));
     }
 
     @GetMapping("/games/{id}")

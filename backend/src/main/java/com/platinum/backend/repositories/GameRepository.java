@@ -48,7 +48,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
         FROM game 
         WHERE id = :id
     """, nativeQuery = true)
-    Optional<GameProjection> getById(int id);
+    public Optional<GameProjection> getById(int id);
 
     @Query(value = """
         SELECT
@@ -56,5 +56,16 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
         FROM game
         WHERE id = :id
     """, nativeQuery = true)
-    Optional<byte[]> getGameImg(int id);
+    public Optional<byte[]> getGameImg(int id);
+
+    @Query(value = """
+        SELECT 
+            id AS id, 
+            title AS title, 
+            price AS price, 
+            sales_percent AS salesPercent 
+        FROM game 
+        WHERE title LIKE %:title%
+    """, nativeQuery = true)
+    public List<GameSummaryProjection> searchByTitle(String title);
 }
