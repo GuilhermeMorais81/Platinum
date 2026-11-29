@@ -9,4 +9,5 @@ public interface GameProjection {
     double getSalesPercent();
     LocalDate getReleaseDate();
     int getStock();
+    String getDescription();
 }

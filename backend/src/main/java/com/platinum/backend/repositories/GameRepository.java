@@ -43,7 +43,8 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
             price AS price, 
             sales_percent AS salesPercent, 
             release_date AS releaseDate, 
-            stock AS stock 
+            stock AS stock,
+            description AS description 
         FROM game 
         WHERE id = :id
     """, nativeQuery = true)
