@@ -1,8 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Game } from '../../models/Game';
 import { DatePipe } from '@angular/common';
 import { CestaService } from '../../services/cesta/cesta-service';
+import { GameServices } from '../../services/game/game-services';
 
 @Component({
   imports: [CommonModule, DatePipe],
@@ -11,51 +12,35 @@ import { CestaService } from '../../services/cesta/cesta-service';
   templateUrl: './detalhe.html',
 })
 export class Detalhe implements OnInit {
+  @Input() id! : string;
   private cestaService = inject(CestaService);
-  game : Game | null = null;
+  private gameServices = inject(GameServices);
+  game= signal<Game | null>(null);
   
   get notFound() : boolean {
     return this.game === null;
   }
 
   ngOnInit(): void {
-    let json : string | null = localStorage.getItem("gameDetail");
-    if(json !== null) this.game = JSON.parse(json);
+    this.gameServices.getOne(Number(this.id)).subscribe({
+      next: (data) => {
+        this.game.set(new Game(
+          data.id, 
+          data.title, 
+          data.price, 
+          data.salesPercent, 
+          new Date(data.releaseDate), 
+          data.description
+        ));
+        console.log(this.game);
+      },
+      error: (error) => {
+        console.error(error);
+      }
+    })
   }
 
   addToCesta(game : Game) {
     this.cestaService.addToCesta(game);
   }
-
-  getTitle() : string {
-    return this.game?.title.length! <= 39 ? 
-      this.game?.title! :
-      this.game?.title.slice(0, 37) + "..."
-  }
-
-    getFullTitle() : string {
-      return this.game?.title!;
-    }
-
-    getPrice() : string {
-      if(this.game?.salesPercent == 0) 
-          return this.game?.price.toFixed(2);
-      else 
-          return (this.game?.price! * (1 - this.game?.salesPercent!)).toFixed(2);
-    }
-
-    getPriceNumber() : number {
-      if(this.game?.salesPercent == 0) 
-        return this.game.price;
-      else 
-        return (this.game?.price! * (1 - this.game?.salesPercent!));
-    }
-
-    getFullPrice() : string {
-      return this.game?.price.toFixed(2)!;
-    }
-
-    onSale() : boolean {
-      return this.game?.salesPercent! > 0;
-    }
 }

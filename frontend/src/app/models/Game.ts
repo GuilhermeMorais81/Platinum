@@ -9,11 +9,15 @@ export class Game {
   releaseDate: Date;
   description: string;
 
+  constructor(id : number, title: string, price : number, salesPercent : number);
+
   constructor(
     id: number,
     title: string,
     price: number,
-    salesPercent: number
+    salesPercent: number,
+    releaseDate: Date,
+    description: string
   );
 
   constructor(
@@ -23,8 +27,7 @@ export class Game {
     salesPercent: number,
     releaseDate?: Date,
     description?: string
-  ) 
-  {
+  ) {
     this.id = id;
     this.title = title;
     this.price = price;

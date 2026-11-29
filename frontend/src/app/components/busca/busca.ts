@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Vitrine } from '../vitrine/vitrine';
 
 @Component({
-  imports: [CommonModule, Vitrine],
+  imports: [CommonModule],
   selector: 'app-busca',
   styleUrl: './busca.css',
   templateUrl: './busca.html',
