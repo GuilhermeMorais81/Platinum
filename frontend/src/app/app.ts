@@ -1,7 +1,8 @@
-import { Component, signal, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, inject, OnInit } from '@angular/core';
+import { RouterOutlet, RouterLinkWithHref } from '@angular/router';
 import { LucideUser } from '@lucide/angular';
 import { Router } from '@angular/router';
+import { ClienteServices } from './services/cliente/cliente-services';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,7 @@ import { Router } from '@angular/router';
 })
 export class App {
   private router = inject(Router);
+  private clienteServices = inject(ClienteServices);
   protected readonly title = signal('Platinum');
   query : string = "";
   

@@ -1,5 +1,5 @@
 <header class="text-bg-gray w-100 p-3">
-  <div class="row align-items-center g-3">
+  <div class="row align-items-center">
     
     <div id="logo-container" class="col-12 col-md-2 text-center text-md-start">
       <img src="logo.png" class="img-fluid logo-img w-50" alt="logo">
@@ -12,11 +12,26 @@
       </div>
     </div>
 
-    <div class="col-12 col-md-2 text-center text-md-end">
-      <a id="register-container" href="login" title="fazer login">
-        <svg [size]="40" color="white" lucideUser></svg>
-      </a>
-    </div>
+    @if(clienteServices.isUserLogged()) {
+      <div class="dropdown col-md-2 col-12 text-center" data-bs-theme="dark">
+        <button class="dropdown-toggle btn btn-dark" data-bs-toggle="dropdown" aria-expanded="false">
+          <svg [size]="30" color="white" lucideUser></svg>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end p-3 shadow-lg" style="min-width: 240px;">
+          <li>
+            <h6 class="dropdown-header text-light px-0">{{clienteServices.getName()}}</h6>
+            <button class="dropdown-item rounded py-2 text-danger" (click)="clienteServices.logOut()">Sair</button>
+          </li>
+        </ul>
+      </div>
+    }
+    @else {
+      <div class="col-12 col-md-2 text-center">
+        <a href="login" title="fazer login">
+          <svg [size]="40" color="white" lucideUser></svg>
+        </a>
+      </div>
+    }
 
   </div>
 
@@ -24,7 +39,9 @@
     <div class="btn-group btn-group-justified w-100">
       <a href="vitrine" class="btn btn-dark">Home</a>
       <a href="cesta" class="btn btn-dark">Cesta</a>
-      <a href="cadastro" class="btn btn-dark">Cadastrar-se</a>
+      @if(!clienteServices.isUserLogged()) {
+        <a href="cadastro" class="btn btn-dark">Cadastrar-se</a>
+      }
     </div>
   </nav>
 </header>

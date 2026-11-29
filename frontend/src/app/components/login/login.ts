@@ -6,6 +6,7 @@ import { MessageServices } from '../../services/message-services';
 import { ClienteServices } from '../../services/cliente/cliente-services';
 import { LoginReq } from '../../DTOs/LoginReq';
 import { UIMessage } from '../ui-message/ui-message';
+import { LocalStorageServices } from '../../services/local-storage-services';
 
 @Component({
   imports: [FormsModule, CommonModule, UIMessage],
@@ -18,12 +19,13 @@ export class Login {
   private router = inject(Router);
   private messageServices = inject(MessageServices);
   private clienteServices = inject(ClienteServices);
+  private localStrServices = inject(LocalStorageServices);
 
   login() : void {
     this.clienteServices.login(this.buildLoginReq()).subscribe({
       next: (data) => {
-        this.clienteServices.storeInfo(data);
-        this.router.navigate(["/vitrine"]);
+        this.localStrServices.setItem("cliente", data);
+        window.location.href = '/vitrine';
       },
       error: (error) => this.messageServices.throwMessage(error.error, "danger")
     });

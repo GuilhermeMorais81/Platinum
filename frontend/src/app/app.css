@@ -8,14 +8,6 @@
     margin: .5rem 0 0 .5rem;
 }
 
-#register-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 3rem;
-    padding-left: 4rem;
-}
-
 header {
     border: none;
 }
