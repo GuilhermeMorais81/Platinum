@@ -65,7 +65,7 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
             price AS price, 
             sales_percent AS salesPercent 
         FROM game 
-        WHERE title LIKE %:title%
+        WHERE title ILIKE '%' || :title || '%'
     """, nativeQuery = true)
     public List<GameSummaryProjection> searchByTitle(String title);
 }
