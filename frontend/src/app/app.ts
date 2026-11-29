@@ -21,6 +21,8 @@ export class App {
 
   sendQuery() : void {
     localStorage.setItem("query", JSON.stringify(this.query));
-    this.router.navigate(["/busca"]);
+    this.router.url === "/busca" ? 
+      window.location.reload() : 
+      this.router.navigate(["/busca"]);
   }
 }

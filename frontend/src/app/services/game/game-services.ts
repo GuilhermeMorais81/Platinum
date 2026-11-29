@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { API_URL } from '../../../api.constants';
 import { Game } from '../../models/Game';
+import { Console } from 'console';
 
 @Injectable({
     providedIn: 'root'
@@ -17,5 +18,10 @@ export class GameServices {
 
     getOne(id : number) : Observable<Game> {
         return this.http.get<Game>(`${API_URL}/games/${id}`);
+    }
+
+    getByTitle(title : string) : Observable<GameSummary[]> {
+        console.log(`${API_URL}/games/search=${title}`);
+        return this.http.get<GameSummary[]>(`${API_URL}/games/search=${title}`);
     }
 }
