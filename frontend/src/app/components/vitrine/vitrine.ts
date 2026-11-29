@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Game } from "../../models/Game";
 import { Router, RouterLink } from '@angular/router';
@@ -17,13 +17,13 @@ export class Vitrine implements OnInit {
   private gameServices = inject(GameServices);
 
   API = API_URL;
-  lista: Game[] = [];
+  lista = signal<Game[]>([]);
 
   ngOnInit(): void {
     this.gameServices.getAll().subscribe({
       next: (data) => {
         for(let game of data)
-          this.lista.push(
+          this.lista().push(
             new Game(
               game.id, 
               game.title, 

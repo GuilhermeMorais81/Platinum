@@ -1,5 +1,5 @@
 <div class="row p-2 d-flex justify-content-center w-100">
-    <div class="card card-black col-md-4 col-8 m-1" *ngFor="let game of lista">
+    <div class="card card-black col-md-4 col-8 m-1" *ngFor="let game of lista()">
         <div class="pointer mb-3" [routerLink]="['/games', game.id]">
             <img src="{{API}}/games/{{game.id}}/image" alt="game-img" class="card-img-top">
         </div>
