@@ -4,7 +4,7 @@
         <p>Complete os campos com seus dados.</p>
         <hr>
     </header>
-    <form class="d-flex flex-column gap-4 col-md-8 col-12" #cadastroForm="ngForm" ngNativeValidate (ngSubmit)="checkPasswordConfirm()">
+    <form class="d-flex flex-column gap-4 col-md-8 col-12" #cadastroForm="ngForm" ngNativeValidate (ngSubmit)="signUp()">
         <div>
             <label for="txtName" class="form-label">Nome</label>
             <input
@@ -93,7 +93,7 @@
             <div id="phoneHelp" class="form-text text-decoration-underline">Siga o padrão: "000000000", apenas numeros (numero de telefone ou celular são aceitos)</div>
         </div>
         @if(triggerMessage()) {
-            <app-ui-message [msgType]="'warning'" [text]="messageText()" ></app-ui-message>
+            <app-ui-message [msgType]="'danger'" [text]="messageText()" ></app-ui-message>
         }
         <button class="w-50 btn btn-primary" type="submit">Enviar</button>
     

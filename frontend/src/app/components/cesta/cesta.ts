@@ -3,9 +3,10 @@ import { CestaModel } from '../../models/CestaModel';
 import { CommonModule } from '@angular/common';
 import { ItemCesta } from '../../models/ItemCesta';
 import { CestaService } from '../../services/cesta/cesta-service';
+import { UIMessage } from '../ui-message/ui-message';
 
 @Component({
-  imports: [CommonModule],
+  imports: [CommonModule, UIMessage],
   selector: 'app-cesta',
   styleUrl: './cesta.css',
   templateUrl: './cesta.html',

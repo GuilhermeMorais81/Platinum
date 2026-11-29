@@ -24,14 +24,11 @@ export class Vitrine implements OnInit {
 
   ngOnInit(): void {
     !this.query() ? this.loadAll() : this.loadFiltered();
-    console.log(this.query());
-    console.log(this.lista())
   }
 
   loadAll() {
     this.gameServices.getAll().subscribe({
       next: (data) => {
-        console.log(data);
         this.assignList(data);
       },
       error: (error) => console.error(error)

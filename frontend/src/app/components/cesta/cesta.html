@@ -3,10 +3,11 @@
         <h1 class="h1">Cesta</h1>
     </div>
     <div class="w-75">
-        <div *ngIf="isEmpty(); else noEmpty" class="card">
-            <div class="card-body fs-6">Você ainda não adicionou items em sua cesta...</div>
-        </div>           
-        <ng-template #noEmpty>
+        @if(isEmpty()) {
+            <app-ui-message [msgType]="'info'" [text]="'Você ainda não adicionou items em sua cesta...'">
+            </app-ui-message>
+        }
+        @else {
             <table class="table table-striped col-md-8 col-8">
                 <thead class="w-100">
                     <tr>
@@ -23,7 +24,7 @@
                     </tr>
                 </tbody>
             </table>
-        </ng-template>
+        }
     </div>
     <div id="total-container">
         <p>Total</p>
