@@ -15,6 +15,8 @@
                 required
                 minlength="3"
                 maxlength="160"
+                name="name"
+                ngModel
             >
         </div>
         <div>
@@ -25,6 +27,8 @@
                 placeholder="Digite seu email..." 
                 id="txtEmail" 
                 required
+                name="email"
+                ngModel
             >
         </div>
         <div class="row">
@@ -66,27 +70,31 @@
                 placeholder="digite seu CPF..."
                 id="txtCPF"
                 required
-                pattern="^(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11})$"
+                pattern="^\d{11}$"
                 aria-describedby="CPFHelp"
+                name="cpf"
+                ngModel
             >
-            <div id="CPFHelp" class="form-text text-decoration-underline">Siga o padrão: "000.000.000-00"</div>
+            <div id="CPFHelp" class="form-text text-decoration-underline">Siga o padrão: "00000000000", digite apenas numeros</div>
         </div>
         <div>
-            <label for="txtPhone" class="form-label">Telefone</label>
+            <label for="txtPhone" class="form-label">Telefone (incluindo DDD)</label>
             <input 
                 type="text"
-                pattern="^\(\d{2}\) \d{4,5}-\d{4}$"
+                pattern="^\d{10,11}$"
                 class="form-control"
                 placeholder="digite seu telefone..."
                 id="txtPhone"
                 required
                 aria-describedby="phoneHelp"
+                name="phoneNumber"
+                ngModel
             >
-            <div id="phoneHelp" class="form-text text-decoration-underline">Siga o padrão: "(00) 00000-0000" ou "(00) 0000-0000"</div>
+            <div id="phoneHelp" class="form-text text-decoration-underline">Siga o padrão: "000000000", apenas numeros (numero de telefone ou celular são aceitos)</div>
         </div>
-        <div class="alert alert-danger" role="alert" [class.hidden]="passwdWarningDisabled">
-            As senhas devem coincidir.
-        </div>
+        @if(triggerMessage()) {
+            <app-ui-message [msgType]="'warning'" [text]="messageText()" ></app-ui-message>
+        }
         <button class="w-50 btn btn-primary" type="submit">Enviar</button>
     
     </form>
