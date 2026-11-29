@@ -28,8 +28,7 @@ public class ClienteController {
             var creation = clienteServices.create(cliente);
             if(creation.isFailure())
                 return ResponseEntity.badRequest().body(creation.getErrorMsg());
-            clientes.save(creation.getValue());
-            return ResponseEntity.ok(cliente);
+            return ResponseEntity.noContent().build();
         }
         catch(Exception e) {
             return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
