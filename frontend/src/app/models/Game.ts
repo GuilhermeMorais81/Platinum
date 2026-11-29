@@ -1,48 +1,68 @@
+import { GameSummary } from "./GameSummary";
+
 export class Game {
-    id : number;
-    title : string;
-    price : number;
-    salesPercent : number;
-    releaseDate : Date;
-    description: string;
 
-    constructor(id : number, title : string, price : number, salesPercent : number, releaseDate : Date, description : string) {
-        this.id = id;
-        this.title = title;
-        this.price = price;
-        this.salesPercent = salesPercent;
-        this.releaseDate = releaseDate;
-        this.description = description;
-    }
+  id: number;
+  title: string;
+  price: number;
+  salesPercent: number;
+  releaseDate: Date;
+  description: string;
 
-    getTitle() : string {
-        if(this.title.length <= 39) return this.title;
-        else return this.title.slice(0, 37) + "...";
-    }
+  constructor(
+    id: number,
+    title: string,
+    price: number,
+    salesPercent: number
+  );
 
-    getFullTitle() : string {
-        return this.title;
-    }
+  constructor(
+    id: number,
+    title: string,
+    price: number,
+    salesPercent: number,
+    releaseDate?: Date,
+    description?: string
+  ) 
+  {
+    this.id = id;
+    this.title = title;
+    this.price = price;
+    this.salesPercent = salesPercent;
+    this.releaseDate = releaseDate ?? new Date();
+    this.description = description ?? '';
+  }
+  
+  getTitle() : string {
+  return this.title.length! <= 39 ? 
+    this.title! :
+    this.title.slice(0, 37) + "..."
+  }
 
-    getPrice() : string {
-        if(this.salesPercent == 0) 
-            return this.price.toFixed(2);
-        else 
-            return (this.price * (1 - this.salesPercent)).toFixed(2);
-    }
+  getFullTitle() : string {
+    return this.title;
+  }
 
-    getPriceNumber() : number {
-        if(this.salesPercent == 0) 
-            return this.price;
-        else 
-            return (this.price * (1 - this.salesPercent));
-    }
+  getPrice() : string {
+    if(this.salesPercent == 0) 
+      return this.price.toFixed(2);
+    else 
+      return (this.price * (1 - this.salesPercent!)).toFixed(2);
+  }
 
-    getFullPrice() : string {
-        return this.price.toFixed(2);
-    }
+  getPriceNumber() : number {
+    if(this.salesPercent == 0) 
+      return this.price;
+    else 
+      return (this.price * (1 - this.salesPercent!));
+  }
 
-    onSale() : boolean {
-        return this.salesPercent > 0;
-    }
+  getFullPrice() : string {
+    return this.price.toFixed(2)!;
+  }
+
+  onSale() : boolean {
+    return this.salesPercent! > 0;
+  }
+
 }

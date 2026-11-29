@@ -20,10 +20,42 @@ export class Detalhe implements OnInit {
 
   ngOnInit(): void {
     let json : string | null = localStorage.getItem("gameDetail");
-    if(json !== null) this.game = Object.assign(new Game(0, "", 0, 0, new Date(), ""), JSON.parse(json));
+    if(json !== null) this.game = JSON.parse(json);
   }
 
   addToCesta(game : Game) {
     this.cestaService.addToCesta(game);
   }
+
+  getTitle() : string {
+    return this.game?.title.length! <= 39 ? 
+      this.game?.title! :
+      this.game?.title.slice(0, 37) + "..."
+  }
+
+    getFullTitle() : string {
+      return this.game?.title!;
+    }
+
+    getPrice() : string {
+      if(this.game?.salesPercent == 0) 
+          return this.game?.price.toFixed(2);
+      else 
+          return (this.game?.price! * (1 - this.game?.salesPercent!)).toFixed(2);
+    }
+
+    getPriceNumber() : number {
+      if(this.game?.salesPercent == 0) 
+        return this.game.price;
+      else 
+        return (this.game?.price! * (1 - this.game?.salesPercent!));
+    }
+
+    getFullPrice() : string {
+      return this.game?.price.toFixed(2)!;
+    }
+
+    onSale() : boolean {
+      return this.game?.salesPercent! > 0;
+    }
 }

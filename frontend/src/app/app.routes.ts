@@ -11,7 +11,7 @@ export const routes: Routes = [
     {path:"", component:Vitrine},
     {path:"vitrine", component:Vitrine},
     {path:"cadastro", component:Cadastro},
-    {path:"detalhe", component:Detalhe},
+    {path:"games/:id", component:Detalhe},
     {path:"cesta", component:Cesta},
     {path:"busca", component:Busca},
     {path:"login", component:Login},
