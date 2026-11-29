@@ -7,6 +7,8 @@ import { text } from 'stream/consumers';
 import { Cliente } from '../../models/Cliente';
 import { ClienteServices } from '../../services/cliente/cliente-services';
 import { error } from 'console';
+import { SharedServices } from '../../services/shared-services';
+import { MessageServices } from '../../services/message-services';
 
 @Component({
   imports: [FormsModule, CommonModule, UIMessage],
@@ -17,15 +19,18 @@ import { error } from 'console';
 export class Cadastro {
   private router = inject(Router);
   private clienteServices = inject(ClienteServices);
+  private sharedServices = inject(SharedServices);
+  private messageServices = inject(MessageServices);
   @ViewChild('cadastroForm') form!: NgForm;
-  triggerMessage = signal<boolean>(false);
-  messageText = signal<string>('');
 
   signUp() : void {
     if(this.checkPasswordConfirm()) {
       this.clienteServices.signUp(this.buildCliente()).subscribe({
-        next: () => this.router.navigate(['/login']),
-        error: (error) => this.throwMessage(error.error)
+        next: () => {
+          this.messageServices.throwMessage("Sua conta foi cadastrada com sucesso.", "success");
+          this.sharedServices.msgBeforeRedirect(2000, "/login");
+        },
+        error: (error) => this.messageServices.throwMessage(error.error, "danger")
       });
     }
   }
@@ -44,7 +49,7 @@ export class Cadastro {
   checkPasswordConfirm() : boolean {
     if(!this.form.invalid) {
       if(this.form.value.password !== this.form.value.confirmPassword) {
-        this.throwMessage("As senhas não coincidem");
+        this.messageServices.throwMessage("As senhas não coincidem", "danger");
         return false;
       }
       return true;
@@ -52,8 +57,4 @@ export class Cadastro {
     return false;
   }
 
-  throwMessage(text : string) {
-    this.messageText.set(text);
-    this.triggerMessage.set(true);
-  }
 }

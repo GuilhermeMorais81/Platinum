@@ -92,8 +92,11 @@
             >
             <div id="phoneHelp" class="form-text text-decoration-underline">Siga o padrão: "000000000", apenas numeros (numero de telefone ou celular são aceitos)</div>
         </div>
-        @if(triggerMessage()) {
-            <app-ui-message [msgType]="'danger'" [text]="messageText()" ></app-ui-message>
+        @if(messageServices.triggerMessage()) {
+            <app-ui-message
+             [msgType]="messageServices.messageType()" 
+             [text]="messageServices.messageText()" 
+            ></app-ui-message>
         }
         <button class="w-50 btn btn-primary" type="submit">Enviar</button>
     
