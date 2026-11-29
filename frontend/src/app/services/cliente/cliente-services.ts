@@ -3,8 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from '../../../api.constants';
 import { Cliente } from '../../models/Cliente';
-import { LoginReq } from '../../DTOs/loginReq';
-import { LoginRes } from '../../DTOs/LoginRes';
+import { LoginReq } from '../../DTOs/LoginReq';
 
 @Injectable({
     providedIn: 'root'

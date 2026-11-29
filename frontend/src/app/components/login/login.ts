@@ -4,17 +4,17 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { MessageServices } from '../../services/message-services';
 import { ClienteServices } from '../../services/cliente/cliente-services';
-import { LoginReq } from '../../DTOs/loginReq';
-import { LoginRes } from '../../DTOs/LoginRes';
+import { LoginReq } from '../../DTOs/LoginReq';
+import { UIMessage } from '../ui-message/ui-message';
 
 @Component({
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, UIMessage],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
-  @ViewChild('cadastroForm') form!: NgForm;
+  @ViewChild('loginForm') form!: NgForm;
   private router = inject(Router);
   private messageServices = inject(MessageServices);
   private clienteServices = inject(ClienteServices);
