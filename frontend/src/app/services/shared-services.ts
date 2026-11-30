@@ -9,4 +9,8 @@ export class SharedServices {
     msgBeforeRedirect(time : number, destiny : string) {
         setTimeout(() => this.router.navigate([destiny]), time);
     }  
+
+    redirectAndReload(time : number, destiny : string) {
+        setTimeout(() => window.location.href = destiny, time);
+    }
 }

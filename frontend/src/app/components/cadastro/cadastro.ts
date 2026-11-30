@@ -23,18 +23,13 @@ export class Cadastro {
 
   signUp() : void {
     if(this.checkPasswordConfirm()) {
-      try {
         this.clienteServices.signUp(this.buildCliente()).subscribe({
           next: () => {
             this.messageServices.throwMessage("Sua conta foi cadastrada com sucesso.", "success");
-            this.sharedServices.msgBeforeRedirect(2000, "/login");
+            this.sharedServices.redirectAndReload(2000, "/login");
           },
           error: (error) => this.messageServices.throwMessage(error.error, "danger")
         });
-      }
-      catch(e : unknown) {
-        this.messageServices.throwMessage('Algo deu errado. Tente novamente mais tarde', "danger");
-      }
     }
   }
 

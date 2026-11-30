@@ -6,8 +6,7 @@ import { Cesta } from './components/cesta/cesta';
 import { Busca } from './components/busca/busca';
 import { Login } from './components/login/login';
 import { EsqueciSenha } from './components/esqueci-senha/esqueci-senha';
-import path from 'node:path';
-import { AtualizarSenha } from './atualizar-senha/atualizar-senha';
+import { AtualizarSenha } from './components/atualizar-senha/atualizar-senha';
 
 export const routes: Routes = [
     {path:"", component:Vitrine},

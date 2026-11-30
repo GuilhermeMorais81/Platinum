@@ -18,8 +18,6 @@ export class ClienteServices {
     isUserLogged = signal<boolean>(this.localStrServices.getItem("cliente") !== null)
 
     signUp(cliente : Cliente) : Observable<unknown> {
-        if(!this.isUserLogged())
-            throw new Error("Usuario não está logado");
         return this.http.post(`${API_URL}/clientes`, cliente);
     }
 

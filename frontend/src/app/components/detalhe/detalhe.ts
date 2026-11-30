@@ -4,6 +4,7 @@ import { Game } from '../../models/Game';
 import { DatePipe } from '@angular/common';
 import { CestaService } from '../../services/cesta/cesta-service';
 import { GameServices } from '../../services/game/game-services';
+import { API_URL } from '../../../api.constants';
 
 @Component({
   imports: [CommonModule, DatePipe],
@@ -16,6 +17,7 @@ export class Detalhe implements OnInit {
   private cestaService = inject(CestaService);
   private gameServices = inject(GameServices);
   game= signal<Game | null>(null);
+  API = API_URL;
   
   get notFound() : boolean {
     return this.game === null;

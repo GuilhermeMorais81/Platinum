@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, ViewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { changePasswdReq } from '../DTOs/changePasswdReq';
-import { ClienteServices } from '../services/cliente/cliente-services';
-import { MessageServices } from '../services/message-services';
-import { SharedServices } from '../services/shared-services';
-import { UIMessage } from '../components/ui-message/ui-message';
+import { ClienteServices } from '../../services/cliente/cliente-services';
+import { MessageServices } from '../../services/message-services';
+import { SharedServices } from '../../services/shared-services';
+import { UIMessage } from '../ui-message/ui-message';
+import { changePasswdReq } from '../../DTOs/changePasswdReq';
+
 
 @Component({
   imports: [FormsModule, CommonModule, UIMessage],
