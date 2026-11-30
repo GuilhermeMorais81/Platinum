@@ -21,7 +21,6 @@ export class GameServices {
     }
 
     getByTitle(title : string) : Observable<GameSummary[]> {
-        console.log(`${API_URL}/games/search=${title}`);
         return this.http.get<GameSummary[]>(`${API_URL}/games/search=${title}`);
     }
 }

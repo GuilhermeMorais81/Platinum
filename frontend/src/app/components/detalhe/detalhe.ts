@@ -32,7 +32,6 @@ export class Detalhe implements OnInit {
           new Date(data.releaseDate), 
           data.description
         ));
-        console.log(this.game);
       },
       error: (error) => {
         console.error(error);

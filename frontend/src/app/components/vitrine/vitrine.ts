@@ -38,7 +38,6 @@ export class Vitrine implements OnInit {
   loadFiltered() {
     this.gameServices.getByTitle(this.query()).subscribe({
       next: (data) => {
-        console.log(data);
         this.assignList(data);
       },
       error: (error) => console.error(error)
@@ -54,7 +53,6 @@ export class Vitrine implements OnInit {
         game.salesPercent
       )
     );
-    console.log(games);
     this.lista.set(games);
   }
 
