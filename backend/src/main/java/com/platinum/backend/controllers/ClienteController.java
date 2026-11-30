@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.platinum.backend.data.DTOs.ChangePasswdReq;
 import com.platinum.backend.data.DTOs.LoginReq;
+import com.platinum.backend.data.DTOs.PasswdRecover;
 import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.repositories.ClienteRepository;
 import com.platinum.backend.services.ClienteServices;
+import com.platinum.backend.services.EmailServices;
 import com.platinum.backend.shared.ExceptionHandler;
 
 import lombok.RequiredArgsConstructor;
@@ -23,6 +25,7 @@ public class ClienteController {
 
     private final ClienteServices clienteServices;
     private final ClienteRepository clientes;
+    private final EmailServices emailServices;
 
     @PostMapping("/clientes")
     public ResponseEntity<?> signUp(@RequestBody SignUpReq cliente) {
@@ -56,5 +59,16 @@ public class ClienteController {
         return update.isFailure() ? 
             ResponseEntity.status(HttpStatus.NOT_FOUND).body(update.getErrorMsg()) :
             ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/password-recovery")
+    public ResponseEntity<?> sendEmail(@RequestBody PasswdRecover passwdRecover) {
+        try {
+            clienteServices.recoverPassword(passwdRecover);
+            return ResponseEntity.ok().build();
+        }
+        catch(Exception e) {
+            return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
+        }
     }
 }
