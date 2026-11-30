@@ -1,11 +1,13 @@
 package com.platinum.backend.controllers;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.platinum.backend.data.DTOs.ChangePasswdReq;
 import com.platinum.backend.data.DTOs.LoginReq;
 import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.repositories.ClienteRepository;
@@ -46,5 +48,13 @@ public class ClienteController {
         catch(Exception e) {
             return ResponseEntity.internalServerError().body(ExceptionHandler.handle(e));
         }
+    }
+
+    @PostMapping("/clientes/change-passwd")
+    public ResponseEntity<?> changePassword(@RequestBody ChangePasswdReq passwdReq) {
+        var update = clienteServices.updatePassword(passwdReq);
+        return update.isFailure() ? 
+            ResponseEntity.status(HttpStatus.NOT_FOUND).body(update.getErrorMsg()) :
+            ResponseEntity.noContent().build();
     }
 }
