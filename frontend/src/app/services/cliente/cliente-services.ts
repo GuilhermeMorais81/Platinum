@@ -35,4 +35,12 @@ export class ClienteServices {
         }
         return this.localStrServices.getItem<LoginRes>("cliente")?.name!;
     }
+
+    getId() : number {
+        if(!this.isUserLogged()) {
+            console.error("usuario não está logado");
+            return 0;
+        }
+        return this.localStrServices.getItem<LoginRes>("cliente")?.id!;
+    }
 }

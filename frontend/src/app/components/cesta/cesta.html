@@ -1,10 +1,16 @@
 <div id="container" class="d-flex justify-content-center align-items-center flex-column gap-3">
-    <div class="w-75 text-start">
+    <div class="w-75 text-start mt-4">
         <h1 class="h1">Cesta</h1>
     </div>
     <div class="w-75">
-        @if(isEmpty()) {
-            <app-ui-message [msgType]="'info'" [text]="'Você ainda não adicionou items em sua cesta...'">
+        @if(messageService.triggerMessage()) {
+                <app-ui-message 
+                    [msgType]="messageService.messageType()" 
+                    [text]="messageService.messageText()" 
+                />
+            }
+        @else if(isEmpty()) {
+            <app-ui-message [msgType]="'info'" [text]="'Sua cesta está vazia...'">
             </app-ui-message>
         }
         @else {
@@ -17,7 +23,7 @@
                     </tr>
                 </thead>
                 <tbody class="">
-                    <tr *ngFor="let item of cesta.itens">
+                    <tr *ngFor="let item of cesta().itens">
                         <td>{{item.game?.title}}</td>
                         <td>{{getPrice(item)}}</td>
                         <td>{{item?.quantity}}</td>
@@ -32,6 +38,6 @@
     </div>
     <div id="button-container" class="d-flex flex-direction-row gap-5">
         <button (click)="cleanCesta()" class="btn btn-danger">Limpar Cesta</button>
-        <button class="btn btn-primary">Confirmar Compra</button>
+        <button class="btn btn-primary" [disabled]="isEmpty()" (click)="doPedido()">Confirmar Compra</button>
     </div>
 </div>

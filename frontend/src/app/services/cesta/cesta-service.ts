@@ -3,13 +3,14 @@ import { Game } from '../../models/Game';
 import { CestaModel } from '../../models/CestaModel';
 import { ItemCesta } from '../../models/ItemCesta';
 import { Router } from '@angular/router';
+import { LocalStorageServices } from '../local-storage-services';
 
 @Injectable({
     providedIn: 'root'
 })
 export class CestaService {
-
     private router = inject(Router);
+    private localStrService = inject(LocalStorageServices);
 
     addToCesta(game : Game){
         let cesta : CestaModel = this.getCesta();
@@ -17,8 +18,8 @@ export class CestaService {
         let itemRepetido = cesta.itens.find(x => x.game?.id === item.game?.id)
         if(itemRepetido) this.increaseItemQuantity(itemRepetido, 1);
         else cesta.itens.push(item);
-        localStorage.setItem("cesta", JSON.stringify(cesta));
         this.router.navigate(['/cesta']);
+        this.localStrService.setItem("cesta", cesta);
     }
 
     getCesta() {
