@@ -6,6 +6,7 @@ import { Cliente } from '../../models/Cliente';
 import { LoginReq } from '../../DTOs/LoginReq';
 import { LocalStorageServices } from '../local-storage-services';
 import { LoginRes } from '../../DTOs/LoginRes';
+import { changePasswdReq } from '../../DTOs/changePasswdReq';
 
 @Injectable({
     providedIn: 'root'
@@ -16,11 +17,19 @@ export class ClienteServices {
     isUserLogged = signal<boolean>(this.localStrServices.getItem("cliente") !== null)
 
     signUp(cliente : Cliente) : Observable<unknown> {
+        if(!this.isUserLogged())
+            throw new Error("Usuario não está logado");
         return this.http.post(`${API_URL}/clientes`, cliente);
     }
 
     login(loginReq : LoginReq): Observable<unknown> {
         return this.http.post(`${API_URL}/clientes/login`, loginReq);
+    }
+
+    updatePassword(changePasswd : changePasswdReq) : Observable<unknown> {
+        if(!this.isUserLogged())
+            throw new Error("Usuario não está logado");
+        return this.http.post(`${API_URL}/clientes/change-passwd`, changePasswd);
     }
 
     logOut() : void {

@@ -1,0 +1,35 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
+    <div class="card-body">
+      <h4 class="card-title text-center mb-3">Atualizar Senha</h4>
+      <p class="text-muted text-center small mb-4">
+        digite sua nova senha abaixo.
+      </p>
+
+      <form #passwdForm="ngForm" ngNativeValidate (ngSubmit)="updatePassword()">
+        <div class="mb-3">
+          <label for="newPassword" class="form-label">Nova senha</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            aria-describedby="passwordHelp"
+            pattern="^(?=(?:\D*\d){5}).{16,}$"
+            required
+            ngModel
+          />
+          <div id="passwordHelp" class="form-text">Sua senha deve conter pelo menos 16 caracteres que contenham ao menos 5 digitos.</div>
+        </div>
+        @if(messageServices.triggerMessage()) {
+          <app-ui-message 
+            [msgType]="messageServices.messageType()"
+            [text]="messageServices.messageText()"
+          />
+        }
+        <button type="submit" class="btn btn-primary w-100">
+          enviar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

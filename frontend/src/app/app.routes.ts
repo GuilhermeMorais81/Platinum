@@ -7,6 +7,7 @@ import { Busca } from './components/busca/busca';
 import { Login } from './components/login/login';
 import { EsqueciSenha } from './components/esqueci-senha/esqueci-senha';
 import path from 'node:path';
+import { AtualizarSenha } from './atualizar-senha/atualizar-senha';
 
 export const routes: Routes = [
     {path:"", component:Vitrine},
@@ -16,5 +17,6 @@ export const routes: Routes = [
     {path:"cesta", component:Cesta},
     {path:"busca", component:Busca},
     {path:"login", component:Login},
-    {path:"esqueci-senha", component:EsqueciSenha}
+    {path:"esqueci-senha", component:EsqueciSenha},
+    {path:"atualizar-senha", component:AtualizarSenha}
 ];

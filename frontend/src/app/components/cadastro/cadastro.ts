@@ -3,10 +3,8 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { UIMessage } from '../ui-message/ui-message';
-import { text } from 'stream/consumers';
 import { Cliente } from '../../models/Cliente';
 import { ClienteServices } from '../../services/cliente/cliente-services';
-import { error } from 'console';
 import { SharedServices } from '../../services/shared-services';
 import { MessageServices } from '../../services/message-services';
 
@@ -25,13 +23,18 @@ export class Cadastro {
 
   signUp() : void {
     if(this.checkPasswordConfirm()) {
-      this.clienteServices.signUp(this.buildCliente()).subscribe({
-        next: () => {
-          this.messageServices.throwMessage("Sua conta foi cadastrada com sucesso.", "success");
-          this.sharedServices.msgBeforeRedirect(2000, "/login");
-        },
-        error: (error) => this.messageServices.throwMessage(error.error, "danger")
-      });
+      try {
+        this.clienteServices.signUp(this.buildCliente()).subscribe({
+          next: () => {
+            this.messageServices.throwMessage("Sua conta foi cadastrada com sucesso.", "success");
+            this.sharedServices.msgBeforeRedirect(2000, "/login");
+          },
+          error: (error) => this.messageServices.throwMessage(error.error, "danger")
+        });
+      }
+      catch(e : unknown) {
+        this.messageServices.throwMessage('Algo deu errado. Tente novamente mais tarde', "danger");
+      }
     }
   }
 
