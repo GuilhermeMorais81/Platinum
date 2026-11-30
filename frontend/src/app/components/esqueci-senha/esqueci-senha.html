@@ -5,20 +5,25 @@
             <p>Informe o seu email para receber as instruções de recuperação.</p>
             <hr>
         </header>
-        <form class="d-flex flex-column gap-4" ngNativeValidate (ngSubmit)="enviarInstrucoes()">
+        <form class="d-flex flex-column gap-4" #recoverForm="ngForm" ngNativeValidate (ngSubmit)="sendRecovery()">
             <div>
                 <label for="txtEmailRecuperacao" class="form-label">Email</label>
                 <input
                     type="email"
+                    name="email"
+                    ngModel
                     class="form-control"
                     placeholder="Digite seu email..."
                     id="txtEmailRecuperacao"
                     required
                 >
             </div>
-            <div class="alert alert-success" role="alert" [class.hidden]="!mensagemVisivel">
-                Se este email estiver cadastrado, enviamos as instruções de recuperação.
-            </div>
+            @if(messageServices.triggerMessage()) {
+                <app-ui-message 
+                    [msgType]="messageServices.messageType()",
+                    [text]="messageServices.messageText()"
+                />
+            }
             <button class="w-50 btn btn-primary" type="submit">Enviar</button>
             <p class="small"><a href="login">Voltar para o login</a></p>
         </form>

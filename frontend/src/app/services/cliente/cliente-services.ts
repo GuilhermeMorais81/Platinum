@@ -7,6 +7,7 @@ import { LoginReq } from '../../DTOs/LoginReq';
 import { LocalStorageServices } from '../local-storage-services';
 import { LoginRes } from '../../DTOs/LoginRes';
 import { changePasswdReq } from '../../DTOs/changePasswdReq';
+import { PasswdRecovery } from '../../DTOs/PasswdRecovery';
 
 @Injectable({
     providedIn: 'root'
@@ -30,6 +31,10 @@ export class ClienteServices {
         if(!this.isUserLogged())
             throw new Error("Usuario não está logado");
         return this.http.post(`${API_URL}/clientes/change-passwd`, changePasswd);
+    }
+
+    sendPasswordRecovery(passwdRecovery : PasswdRecovery) {
+        return this.http.post(`${API_URL}/password-recovery`, passwdRecovery);
     }
 
     logOut() : void {
