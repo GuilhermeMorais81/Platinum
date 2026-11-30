@@ -1,6 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Vitrine } from '../vitrine/vitrine';
+import { LocalStorageServices } from '../../services/local-storage-services';
 
 @Component({
   imports: [CommonModule, Vitrine],
@@ -9,6 +10,7 @@ import { Vitrine } from '../vitrine/vitrine';
   templateUrl: './busca.html',
 })
 export class Busca implements OnInit {
+  private localStrServices = inject(LocalStorageServices);
   query = signal<string>("");
   
   get notFound() : boolean  {
@@ -16,8 +18,7 @@ export class Busca implements OnInit {
   }
 
   getQueryFromStorage() {
-    let json = localStorage.getItem('query');
-    if(json) this.query.set(JSON.parse(json));
+    this.query.set(this.localStrServices.getItem("query")!);
   }
 
   ngOnInit(): void {
