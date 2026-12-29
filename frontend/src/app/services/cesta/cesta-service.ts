@@ -12,11 +12,11 @@ export class CestaService {
     private router = inject(Router);
     private localStrService = inject(LocalStorageServices);
 
-    addToCesta(game : Game){
+    addToCesta(game : Game, quantity = 1){
         let cesta : CestaModel = this.getCesta();
-        let item : ItemCesta = new ItemCesta(game, 1);
+        let item : ItemCesta = new ItemCesta(game, quantity);
         let itemRepetido = cesta.itens.find(x => x.game?.id === item.game?.id)
-        if(itemRepetido) this.increaseItemQuantity(itemRepetido, 1);
+        if(itemRepetido) this.increaseItemQuantity(itemRepetido, quantity);
         else cesta.itens.push(item);
         this.router.navigate(['/cesta']);
         this.localStrService.setItem("cesta", cesta);

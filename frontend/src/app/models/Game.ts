@@ -8,8 +8,7 @@ export class Game {
   salesPercent: number;
   releaseDate: Date;
   description: string;
-
-  constructor(id : number, title: string, price : number, salesPercent : number);
+  stock : number;
 
   constructor(
     id: number,
@@ -17,16 +16,21 @@ export class Game {
     price: number,
     salesPercent: number,
     releaseDate: Date,
-    description: string
+    description: string,
+    stock: number
   );
 
+  constructor(id : number, title: string, price : number, salesPercent : number);
+
+  
   constructor(
     id: number,
     title: string,
     price: number,
     salesPercent: number,
     releaseDate?: Date,
-    description?: string
+    description?: string,
+    stock?: number
   ) {
     this.id = id;
     this.title = title;
@@ -34,6 +38,7 @@ export class Game {
     this.salesPercent = salesPercent;
     this.releaseDate = releaseDate ?? new Date();
     this.description = description ?? '';
+    this.stock = stock ?? 0;
   }
   
   getTitle() : string {
@@ -66,6 +71,10 @@ export class Game {
 
   onSale() : boolean {
     return this.salesPercent! > 0;
+  }
+
+  soldOut() : boolean {
+    return this.stock <= 0;
   }
 
 }

@@ -19,12 +19,31 @@
                 <ng-template #justPrice>
                     <p id="product-price"><span class="money-symbol">R$</span>{{game()?.getPrice()}}</p>
                 </ng-template>
-                <form>
-                    <button 
-                        (click)="addToCesta(game()!)" 
-                        type="submit" 
-                        class="btn btn-outline-primary w-50"
-                    >Adicionar à cesta</button>
+                <form (ngSubmit)="addToCesta(game()!)">
+                    <div class="d-flex flex-column gap-3" *ngIf="!game()?.soldOut(); else soldOut">
+                        <label for="quantity" class="form-label">Quantidade:</label>
+                        <input
+                            id="quantity"
+                            name="quantity"
+                            type="number"
+                            class="form-control w-50"
+                            min="1"
+                            step="1"
+                            max="{{game()?.stock}}"
+                            required
+                            [(ngModel)]="quantity"
+                        >
+                        <button 
+                            type="submit"
+                            class="btn btn-outline-primary w-50"
+                        >Adicionar à cesta</button>
+                    </div>
+                    <ng-template #soldOut>
+                        <div class="alert alert-warning center w-75">
+                            <p class="text-center">Produto esgotado...</p>
+                        </div>
+                    </ng-template>
+                    
                 </form>
                 <div class="mt-5">
                     <p class="border-bottom border-2 fs-5">Descrição:</p>
