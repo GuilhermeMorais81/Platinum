@@ -2,13 +2,6 @@
 
 Platinum é uma loja de jogos desenvolvida como projeto acadêmico para a disciplina de Programação para Web.
 
-O sistema permite navegar pela vitrine, pesquisar jogos, visualizar detalhes e promoções, adicionar produtos a uma cesta e finalizar pedidos. Os usuarios também podem criar uma conta, acessar o sistema, alterar a senha e recuperar o acesso por email.
-
-## Integrantes
-
-- Guilherme Rizzo Morais
-- Matheus Lopes Trentino
-
 ## Funcionalidades
 
 - Vitrine com os jogos cadastrados
@@ -18,7 +11,6 @@ O sistema permite navegar pela vitrine, pesquisar jogos, visualizar detalhes e p
 - Cadastro e login de usuarios
 - Recuperação e alteração de senha por email
 - Controle de estoque no backend
-- Cadastro e consulta de jogos pela API
 - Armazenamento de imagens dos jogos no banco de dados
 
 ## Tecnologias utilizadas
@@ -73,7 +65,7 @@ Crie o banco antes de iniciar a API:
 CREATE DATABASE platinum;
 ```
 
-O Hibernate esta configurado com `spring.jpa.hibernate.ddl-auto=update`, portanto as tabelas podem ser criadas ou atualizadas automaticamente ao iniciar a aplicacao.
+O Hibernate esta configurado com `spring.jpa.hibernate.ddl-auto=update`, portanto as tabelas podem ser criadas ou atualizadas automaticamente ao iniciar a aplicação.
 
 ## Configuração
 
@@ -151,10 +143,6 @@ cd frontend
 ng serve
 ```
 
-## Contribuição
-
-Para reportar um bug ou sugerir uma melhoria, abra uma issue no repositório ou envie comentários aos integrantes do projeto.
-
 ## Licença
 
-Para duvidas em relação à licença e direitos autorais, acesse o arquivo `LICENSE`, presente no diretorio raiz do projeto.
+Para duvidas em relação à licença e direitos autorais, acesse o arquivo `License`, presente no diretorio raiz do projeto.
