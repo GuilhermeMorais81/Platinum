@@ -56,7 +56,4 @@ export class Vitrine implements OnInit {
     this.lista.set(games);
   }
 
-  addToCesta(game : Game) {
-    this.cestaService.addToCesta(game);
-  }
 }
