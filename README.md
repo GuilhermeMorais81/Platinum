@@ -86,6 +86,8 @@ A API utiliza a porta `8080` por padrao e o frontend esta configurado para acess
 
 ## Como Executar
 
+* Antes de executar, certifique-se que já configurou o banco de dados e demais items, como explicado nos blocos acima. Se não forem configuradas, o sistema não funcionará.
+
 ### 2. Iniciando o backend
 
 #### Para compilar
