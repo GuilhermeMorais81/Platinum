@@ -36,14 +36,6 @@ Platinum é uma loja de jogos desenvolvida como projeto acadêmico para a discip
 - PostgreSQL
 - Spring Mail
 
-## Estrutura do projeto
-
-```text
-Platinum/
-├── backend/   # API REST em Java e Spring Boot
-└── frontend/  # Aplicacao web em Angular
-```
-
 ## Pre-requisitos
 
 - JDK 25
