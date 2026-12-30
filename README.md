@@ -21,7 +21,7 @@ Platinum é uma loja de jogos desenvolvida como projeto acadêmico para a discip
 - TypeScript 6
 - Angular SSR
 - RxJS
-- Bootstrap
+- Bootstrap v5
 - Lucide Angular
 - Vitest
 
