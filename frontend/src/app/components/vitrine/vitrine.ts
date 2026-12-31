@@ -23,10 +23,11 @@ export class Vitrine implements OnInit {
 
   ngOnInit(): void {
     this.loadAll();
+    console.log(this.lista().length);
   }
 
   loadAll() {
-    this.gameServices.getAll().subscribe({
+    this.gameServices.getAll(0, 20).subscribe({
       next: (data) => {
         this.lista.set(this.gameServices.assignList(data));
       },

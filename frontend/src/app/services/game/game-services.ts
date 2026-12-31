@@ -12,8 +12,13 @@ import { Console } from 'console';
 export class GameServices {
     private http = inject(HttpClient);
 
-    getAll() : Observable<GameSummary[]> {
-        return this.http.get<GameSummary[]>(`${API_URL}/games`);
+    getAll(page : number, pageSize : number) : Observable<GameSummary[]> {
+        return this.http.get<GameSummary[]>(`${API_URL}/games`, {
+            params: {
+                page: page,
+                pageSize: pageSize
+            }
+        });
     }
 
     getOne(id : number) : Observable<Game> {
