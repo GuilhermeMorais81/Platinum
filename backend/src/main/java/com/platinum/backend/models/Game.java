@@ -5,9 +5,6 @@ import java.time.LocalDate;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import com.platinum.backend.data.DTOs.GameDto;
-import com.platinum.backend.data.DTOs.GameSummary;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -26,8 +23,8 @@ public class Game {
     @Column(unique = true)
     private @Getter String title;
     
-    private double price;
-    private double salesPercent;
+    private @Getter double price;
+    private @Getter double salesPercent;
     private LocalDate releaseDate;
     @Column(columnDefinition = "TEXT")
     private String description;
@@ -51,24 +48,4 @@ public class Game {
 
     public Game() {}
 
-    public static Game toEntity(GameDto dto) throws Exception {
-        return new Game(
-            dto.title(), 
-            dto.price(), 
-            dto.salesPercent(), 
-            dto.releaseDate(), 
-            dto.description(),
-            dto.stock(),
-            dto.image().getBytes()
-        );
-    }
-
-    public static GameSummary toGameSummary(Game game) {
-        return new GameSummary(
-            game.id, 
-            game.title, 
-            game.price, 
-            game.salesPercent
-        );
-    }
 }
