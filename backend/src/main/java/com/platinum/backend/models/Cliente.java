@@ -33,7 +33,7 @@ public class Cliente {
     public Cliente(String name, String passwordHash, String email, String cpf, String phoneNumber) {
         this.name = name;
         this.passwordHash = passwordHash;
-        this.email = email;
+        this.email = email.trim().toLowerCase();
         this.cpf = cpf;
         this.phoneNumber = phoneNumber;
     }

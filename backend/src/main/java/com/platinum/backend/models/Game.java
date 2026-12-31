@@ -37,7 +37,7 @@ public class Game {
 
     public Game(String title, double price, double salesPercent, LocalDate releaseDate, String description,
             int stock, byte[] image) {
-        this.title = title;
+        this.title = title.trim();
         this.price = price;
         this.salesPercent = salesPercent;
         this.releaseDate = releaseDate;
