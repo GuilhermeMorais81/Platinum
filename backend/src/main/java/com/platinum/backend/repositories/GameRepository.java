@@ -14,7 +14,7 @@ import com.platinum.backend.models.Game;
 import jakarta.transaction.Transactional;
 
 public interface GameRepository extends JpaRepository<Game, Integer> {
-    @Query(value = "SELECT EXISTS(SELECT true FROM game WHERE title LIKE %:title%)", nativeQuery = true)
+    @Query(value = "SELECT EXISTS(SELECT true FROM game WHERE LOWER(title) = LOWER(:title))", nativeQuery = true)
     public boolean isRepeatedTitle(String title);
 
     @Query(value = "SELECT stock FROM game WHERE id = :id", nativeQuery = true)
