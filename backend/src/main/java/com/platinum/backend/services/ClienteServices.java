@@ -39,7 +39,7 @@ public class ClienteServices {
         var foundCliente = clientes.getByEmail(loginReq.email());
         if(foundCliente.isEmpty()) return null;
         if(!encoder.matches(loginReq.password(), foundCliente.get().getPasswordHash())) return null;
-        return Cliente.toLoginRes(foundCliente.get());
+        return new LoginRes(foundCliente.get());
     }
 
     public Result<Void> updatePassword(ChangePasswdReq passwdReq) {

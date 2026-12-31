@@ -1,8 +1,4 @@
 package com.platinum.backend.models;
-
-import com.platinum.backend.data.DTOs.LoginRes;
-import com.platinum.backend.data.projections.LogInProjection;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -35,7 +31,5 @@ public class Cliente {
         this.phoneNumber = phoneNumber;
     }
 
-    public static LoginRes toLoginRes(LogInProjection logInProj) {
-        return new LoginRes(logInProj.getId(), logInProj.getName());
-    }
+
 }
