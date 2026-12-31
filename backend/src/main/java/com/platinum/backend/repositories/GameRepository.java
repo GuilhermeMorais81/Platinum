@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.platinum.backend.data.projections.GameProjection;
 import com.platinum.backend.data.projections.GameSummaryProjection;
@@ -30,10 +31,13 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
             id AS id, 
             title AS title, 
             price AS price, 
-            sales_percent AS salesPercent 
+            sales_percent AS salesPercent,
+            release_date
         FROM game
+        ORDER BY release_date DESC
+        LIMIT :take OFFSET :skip
     """, nativeQuery = true)
-    public List<GameSummaryProjection> list();
+    public List<GameSummaryProjection> list(@Param("skip") int skip, @Param("take") int take);
 
 
     @Query(value = """
