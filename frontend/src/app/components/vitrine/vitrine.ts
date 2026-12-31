@@ -56,4 +56,7 @@ export class Vitrine implements OnInit {
     this.lista.set(games);
   }
 
+  isEmpty() : boolean {
+    return this.lista().length == 0;
+  }
 }
