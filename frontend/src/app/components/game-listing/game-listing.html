@@ -1,0 +1,26 @@
+<div class="row p-2 d-flex justify-content-center w-100">
+    @for(game of games(); track game.id) {
+        <div class="card card-black col-md-3 col-6 m-1">
+            <div class="pointer pt-2" [routerLink]="['/games', game.id]">
+                <img src="{{API}}/games/{{game.id}}/image" alt="game-img" class="img-fluid rounded">
+            </div>
+            <div class="card-body d-flex flex-column h-25 w-100">
+                <h5 class="card-title fs-6">{{game.getTitle()}}</h5>
+                <div class="price-container">
+                    @if(game.onSale()) {
+                        <div class="d-flex flex-row gap-3">
+                            <h6 class="card-subtitle fs-6 text-decoration-underline">{{game.getPrice()}}</h6>
+                            <h6 class="card-subtitle text-black text-decoration-line-through">{{game.getFullPrice()}}</h6>
+                        </div>
+                    }
+                    @else {
+                        <h6 class="card-subtitle text-decoration-underline">{{game.getPrice()}}</h6>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    @empty {
+        <p class="fs-4 text-center mt-4">{{emptyMessage()}}</p>
+    }
+</div>

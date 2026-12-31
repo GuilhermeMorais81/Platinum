@@ -23,4 +23,15 @@ export class GameServices {
     getByTitle(title : string) : Observable<GameSummary[]> {
         return this.http.get<GameSummary[]>(`${API_URL}/games/search=${title}`);
     }
+
+    public assignList(data : GameSummary[]) : Game[] {
+        return data.map(game => 
+            new Game(
+                game.id, 
+                game.title, 
+                game.price, 
+                game.salesPercent
+            )
+        );
+  }
 }

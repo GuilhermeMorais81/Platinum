@@ -5,5 +5,8 @@
     <div class="w-75 text-start m-5 border-bottom">
         <h1 class="h1">Pesquisa por: {{query()}}</h1>
     </div>
-    <app-vitrine [query]="query()" ></app-vitrine>
+    <app-game-listing
+        [games]="games()",
+        [emptyMessage]="'Nenhum resultado encontrado...'"
+    />
 }
