@@ -23,7 +23,7 @@ public class ClienteServices {
     private final EmailServices emailServices;
 
     public Result<Cliente> create(SignUpReq signUpReq) {
-        var cliente = Cliente.toEntity(signUpReq);
+        var cliente = signUpReq.toEntity();
         if(clientes.isCPFrepeated(cliente.getCpf())) 
             return Result.failure("CPF já está sendo usado.");
         if(clientes.isEmailRegistered(cliente.getEmail()))

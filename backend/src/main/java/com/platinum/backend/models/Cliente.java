@@ -1,9 +1,6 @@
 package com.platinum.backend.models;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
 import com.platinum.backend.data.DTOs.LoginRes;
-import com.platinum.backend.data.DTOs.SignUpReq;
 import com.platinum.backend.data.projections.LogInProjection;
 
 import jakarta.persistence.Column;
@@ -40,16 +37,5 @@ public class Cliente {
 
     public static LoginRes toLoginRes(LogInProjection logInProj) {
         return new LoginRes(logInProj.getId(), logInProj.getName());
-    }
-
-    public static Cliente toEntity(SignUpReq signUpReq) {
-        var encoder = new BCryptPasswordEncoder();
-        return new Cliente(
-            signUpReq.name(),
-            encoder.encode(signUpReq.password()),
-            signUpReq.email(),
-            signUpReq.cpf(),
-            signUpReq.phoneNumber()
-        );
     }
 }
