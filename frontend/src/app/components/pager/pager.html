@@ -1,0 +1,12 @@
+<ul class="pagination justify-content-center mt-5 mb-5">
+  <li class="page-item">
+    <button [disabled]="pageNumber() === 1" class="page-link w-100" (click)="changePage(-1)">Previous</button>
+  </li>
+  <li class="page-item">
+    <a id="page-number-container" class="page-link">{{pageNumber()}}</a>
+  </li>
+  <li class="page-item">
+    <button id="next" class="page-link w-100" (click)="changePage(1)">Next</button>
+  </li>
+</ul>
+

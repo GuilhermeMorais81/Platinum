@@ -1,0 +1,9 @@
+.page-item {
+    width: 10%;
+    text-align: center;
+    color: black;
+}
+
+#page-number-container {
+    pointer-events: none;
+}
